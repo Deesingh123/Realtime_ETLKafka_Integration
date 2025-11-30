@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Yield Analytics - System Status</title>
+    <meta http-equiv="refresh" content="10">
+    <style>
+        body { font-family: Arial; background: #1a1a1a; color: #fff; padding: 20px; }
+        .service { background: #2a2a2a; padding: 15px; margin: 10px 0; border-radius: 5px; }
+        .status-ok { color: #0f0; font-weight: bold; }
+        .status-error { color: #f00; font-weight: bold; }
+        a { color: #4af; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <h1>🎯 Yield Analytics Platform - Status</h1>
+    <p>Auto-refreshes every 10 seconds</p>
+    
+    <div class="service">
+        <h2>📊 Grafana Dashboard</h2>
+        <a href="http://localhost:3000" target="_blank">http://localhost:3000</a>
+        <p>Login: admin / admin</p>
+    </div>
+    
+    <div class="service">
+        <h2>📡 Kafka UI</h2>
+        <a href="http://localhost:8080" target="_blank">http://localhost:8080</a>
+        <p>View topics, messages, consumer lag</p>
+    </div>
+    
+    <div class="service">
+        <h2>⚡ Spark Master</h2>
+        <a href="http://localhost:8085" target="_blank">http://localhost:8085</a>
+        <p>Check running applications</p>
+    </div>
+    
+    <div class="service">
+        <h2>🗄️ ClickHouse Query</h2>
+        <a href="http://localhost:8123/play" target="_blank">http://localhost:8123/play</a>
+        <p>Run SQL queries directly</p>
+    </div>
+    
+    <h2>✅ Quick Health Checks:</h2>
+    <ul>
+        <li>Run: <code>docker ps</code> → All containers should be "Up"</li>
+        <li>Check: <code>SELECT count(*) FROM yield_db.yield_realtime;</code> → Should be > 0</li>
+        <li>Verify: Grafana dashboard shows recent data</li>
+    </ul>
+</body>
+</html>
