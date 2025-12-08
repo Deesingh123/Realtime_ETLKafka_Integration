@@ -1,0 +1,15 @@
+﻿<clickhouse>
+    <tcp_port>9000</tcp_port>
+    <http_port>8123</http_port>
+    <listen_host>0.0.0.0</listen_host>
+    <http_server_default_response><![CDATA[<html><body>ClickHouse server</body></html>]]></http_server_default_response>
+
+    <cors>
+        <rule>
+            <methods>GET,POST,PUT,DELETE,OPTIONS</methods>
+            <headers>*</headers>
+            <origins>*</origins>
+            <credentials>true</credentials>
+        </rule>
+    </cors>
+</clickhouse>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Yield Dashboard</title>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial; background: #1a1a2e; color: #eee; padding: 20px; }
+        .container { max-width: 1400px; margin: 0 auto; }
+        h1 { text-align: center; color: #0f3; }
+        .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin: 30px 0; }
+        .metric { background: #16213e; padding: 20px; border-radius: 10px; text-align: center; }
+        .metric h3 { margin: 0; font-size: 14px; color: #aaa; }
+        .metric .value { font-size: 48px; font-weight: bold; color: #0f3; margin: 10px 0; }
+        table { width: 100%; border-collapse: collapse; background: #16213e; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #333; }
+        th { background: #0f3460; color: white; }
+        .error { background: #f00; color: white; padding: 15px; border-radius: 5px; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏭 Real-Time Yield Analytics</h1>
+        <div id="error"></div>
+        
+        <div class="metrics">
+            <div class="metric">
+                <h3>MI-A01 YIELD</h3>
+                <div class="value" id="yield-a01">--</div>
+            </div>
+            <div class="metric">
+                <h3>MI-D01 YIELD</h3>
+                <div class="value" id="yield-d01">--</div>
+            </div>
+            <div class="metric">
+                <h3>TOTAL RECORDS</h3>
+                <div class="value" id="count">--</div>
+            </div>
+            <div class="metric">
+                <h3>AVERAGE YIELD</h3>
+                <div class="value" id="avg">--</div>
+            </div>
+        </div>
+
+        <h2>Recent Records</h2>
+        <table>
+            <thead>
+                <tr><th>Time</th><th>Line</th><th>Operation</th><th>Tests</th><th>Yield</th><th>Status</th></tr>
+            </thead>
+            <tbody id="tableBody">
+                <tr><td colspan="6" style="text-align:center">Loading...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        async function loadData() {
+            try {
+                const metrics = await fetch('http://localhost:5000/api/metrics').then(r => r.json());
+                document.getElementById('yield-a01').textContent = (metrics.yields['MI-A01'] || 0).toFixed(1) + '%';
+                document.getElementById('yield-d01').textContent = (metrics.yields['MI-D01'] || 0).toFixed(1) + '%';
+                document.getElementById('count').textContent = metrics.count;
+                document.getElementById('avg').textContent = metrics.average.toFixed(1) + '%';
+                
+                const recent = await fetch('http://localhost:5000/api/recent').then(r => r.json());
+                const tbody = document.getElementById('tableBody');
+                tbody.innerHTML = recent.data.map(r => `
+                    <tr>
+                        <td>${new Date(r.timestamp).toLocaleTimeString()}</td>
+                        <td>${r.production_line}</td>
+                        <td>${r.opcode}</td>
+                        <td>${r.total_tests}</td>
+                        <td><strong>${r.yield_rate.toFixed(1)}%</strong></td>
+                        <td>${r.quality_flag}</td>
+                    </tr>
+                `).join('');
+                
+                document.getElementById('error').innerHTML = '';
+            } catch (e) {
+                document.getElementById('error').innerHTML = `<div class="error">❌ Error: ${e.message}</div>`;
+            }
+        }
+        
+        loadData();
+        setInterval(loadData, 10000);
+    </script>
+</body>
+</html>

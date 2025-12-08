@@ -1,0 +1,24 @@
+# ============================================================
+# Spark Streaming Jobs Dependencies
+# ============================================================
+
+# PySpark with Delta Lake
+pyspark==3.5.0
+delta-spark==2.4.0
+
+# ClickHouse Driver
+clickhouse-driver==0.2.6
+
+# Kafka Integration
+kafka-python==2.0.2
+
+# Data Processing
+pandas==2.1.3
+numpy==1.26.2
+pyarrow==14.0.1
+
+# Configuration
+python-dotenv==1.0.0
+
+# Logging
+python-json-logger==2.0.7

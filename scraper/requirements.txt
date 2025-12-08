@@ -1,0 +1,28 @@
+# ============================================================
+# Playwright Scraper → Kafka Producer Dependencies
+# ============================================================
+
+# Web Scraping
+playwright==1.40.0
+selenium==4.15.2
+
+# Kafka Producer
+confluent-kafka[avro]==2.3.0
+confluent-kafka[schema-registry]==2.3.0
+
+# Scheduling
+APScheduler==3.10.4
+
+# Data Processing
+pandas==2.1.3
+numpy==1.26.2
+
+# Logging & Monitoring
+python-json-logger==2.0.7
+
+# Configuration
+python-dotenv==1.0.0
+
+# Utilities
+retrying==1.3.4
+tenacity==8.2.3
